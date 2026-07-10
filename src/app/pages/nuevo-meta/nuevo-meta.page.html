@@ -1,0 +1,69 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title color="primary" class="fw-bold">
+      {{ esEdicion ? 'Editar meta' : 'Nueva meta' }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+
+  <div class="form-container">
+    
+    <ion-label class="input-label">Nombre de la meta</ion-label>
+    <div class="input-wrapper">
+      <ion-input 
+        [(ngModel)]="nuevaMeta.nombre" 
+        placeholder="Ej. Viaje a Cancún">
+      </ion-input>
+    </div>
+
+    <ion-label class="input-label">Monto objetivo</ion-label>
+    <div class="input-wrapper monto-wrapper">
+      <span class="currency-symbol">$</span>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="nuevaMeta.monto_objetivo" 
+        placeholder="0.00">
+      </ion-input>
+    </div>
+
+    <ion-row class="ion-align-items-end">
+      <ion-col size="12" class="ion-no-padding">
+        <div class="label-header">
+          <ion-label class="input-label" style="margin-bottom: 0;">Fecha límite</ion-label>
+        </div>
+        <div class="input-wrapper">
+          <ion-input type="date" [(ngModel)]="nuevaMeta.fecha_limite"></ion-input>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-label class="input-label">Notas</ion-label>
+    <div class="input-wrapper textarea-wrapper">
+      <ion-textarea 
+        [(ngModel)]="nuevaMeta.notes"
+        placeholder="Agrega más detalles sobre tu meta..." 
+        rows="4">
+      </ion-textarea>
+    </div>
+
+    <div class="button-group">
+      <ion-button expand="block" class="btn-save" (click)="guardarMeta()">
+        {{ esEdicion ? 'Guardar cambios' : 'Guardar meta' }}
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="btn-cancel" (click)="cancelar()">
+        Cancelar
+      </ion-button>
+    </div>
+
+  </div>
+
+</ion-content>

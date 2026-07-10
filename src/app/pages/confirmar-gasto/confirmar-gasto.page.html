@@ -1,0 +1,109 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-icon name="person-circle-outline" color="primary" class="profile-icon"></ion-icon>
+    </ion-buttons>
+    <ion-title color="primary" class="custom-title">Gasto Fácil</ion-title>
+    <ion-buttons slot="end">
+      <ion-icon name="notifications-outline" class="bell-icon"></ion-icon>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="confirm-container">
+    
+    <div class="page-title-section">
+      <h2>Confirmar gasto</h2>
+      <p>Revisa los datos detectados antes de guardar</p>
+    </div>
+
+    <div class="ia-badge-container">
+      <div class="ia-badge">
+        <ion-icon name="sparkles"></ion-icon>
+        <span>Datos obtenidos por IA</span>
+      </div>
+    </div>
+
+    <div class="ticket-preview-box">
+      <div class="ticket-overlay-btn">
+        <ion-icon name="eye-outline"></ion-icon>
+        <span>Ver ticket original</span>
+      </div>
+    </div>
+
+    <div class="card-data-container">
+      
+      <div class="monto-big-section">
+        <label>Monto total</label>
+        <div class="monto-value">
+          <span class="currency">$</span>
+          <input type="number" [(ngModel)]="gastoConfirmar.monto" />
+        </div>
+      </div>
+
+      <div class="confirm-form">
+        
+        <label class="field-label">Establecimiento</label>
+        <div class="input-icon-wrapper">
+          <ion-icon name="storefront-outline"></ion-icon>
+          <input type="text" [(ngModel)]="gastoConfirmar.establecimiento" placeholder="Nombre de la tienda" />
+        </div>
+
+        <label class="field-label">Concepto</label>
+        <div class="input-icon-wrapper">
+          <ion-icon name="bag-handle-outline"></ion-icon>
+          <input type="text" [(ngModel)]="gastoConfirmar.concepto" placeholder="Descripción del producto" />
+        </div>
+
+        <ion-row class="ion-no-padding">
+          <ion-col size="6" class="ion-no-padding ion-padding-end">
+            <label class="field-label">Fecha</label>
+            <div class="input-icon-wrapper">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <input type="date" [(ngModel)]="gastoConfirmar.fecha" />
+            </div>
+          </ion-col>
+          <ion-col size="6" class="ion-no-padding ion-padding-start">
+            <label class="field-label">Categoría sugerida</label>
+            <div class="input-icon-wrapper ia-select-wrapper">
+              <ion-icon name="restaurant-outline" class="ia-icon-green"></ion-icon>
+              <select [(ngModel)]="gastoConfirmar.categoria_id">
+                @for (cat of categorias; track cat.id) {
+                  <option [value]="cat.id">{{ cat.nombre }}</option>
+                }
+              </select>
+            </div>
+          </ion-col>
+        </ion-row>
+
+        <label class="field-label">Método de pago</label>
+        <div class="input-icon-wrapper">
+          <ion-icon name="wallet-outline"></ion-icon>
+          <select [(ngModel)]="gastoConfirmar.metodo_pago">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+          </select>
+        </div>
+
+        <label class="field-label">Notas</label>
+        <div class="input-icon-wrapper textarea-icon-wrapper">
+          <ion-icon name="document-text-outline"></ion-icon>
+          <textarea [(ngModel)]="gastoConfirmar.notas" rows="3" placeholder="Notas sobre la compra"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="action-buttons-group">
+      <ion-button expand="block" class="btn-confirm-save" (click)="guardarGasto()">
+        Guardar gasto
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="btn-confirm-edit" routerLink="/escanear" routerDirection="back">
+        Cancelar
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

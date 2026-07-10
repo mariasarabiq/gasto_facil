@@ -1,0 +1,114 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="top-header-row">
+      <div class="header-left" id="icono-perfil-ahorros">
+        <ion-icon name="person-circle-outline" color="success" class="profile-icon"></ion-icon>
+        <h1 class="custom-title">Ahorro Fácil</h1>
+      </div>
+    </div>    
+    <ion-buttons slot="end" class="custom-header-buttons">
+      <div class="custom-circle-btn">
+        <ion-icon name="search-outline"></ion-icon>
+      </div>
+      <div class="custom-circle-btn">
+        <ion-icon name="ellipsis-vertical"></ion-icon>
+      </div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-popover trigger="icono-perfil-ahorros" triggerAction="click" dismissOnSelect="true">
+  <ng-template>
+    <ion-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h2 style="font-weight: bold;">Mi cuenta</h2>
+            <p>{{ correoUsuario }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button (click)="cerrarSesion()" detail="false">
+          <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger" style="font-weight: bold;">Cerrar sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+<ion-content class="ion-padding custom-bg">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content 
+      pullingText="Jala para actualizar los ahorros" 
+      refreshingSpinner="circles" 
+      refreshingText="Actualizando...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <h1 class="page-title">Mis ahorros</h1>
+
+  <ion-searchbar 
+    placeholder="¿En qué ahorraste hoy?" 
+    class="custom-searchbar" 
+    search-icon="search-outline"
+    [(ngModel)]="textoBusqueda"
+    (ionChange)="aplicarFiltros()">
+  </ion-searchbar>
+
+  <div class="filtros-container">
+    <ion-chip class="chip-fecha" id="btn-calendario">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Fecha</ion-label>
+    </ion-chip>
+    
+    <ion-popover trigger="btn-calendario" triggerAction="click" showBackdrop="true">
+      <ng-template>
+        <ion-datetime 
+          presentation="month-year" 
+          [(ngModel)]="mesSeleccionado" 
+          (ionChange)="aplicarFiltros()">
+        </ion-datetime>
+        
+        <ion-button expand="block" fill="clear" color="success" (click)="limpiarFecha()">
+          Mostrar todos
+        </ion-button>
+      </ng-template>
+    </ion-popover>
+  </div>
+
+  <ion-list class="expense-list" lines="none">
+    <ion-item-sliding *ngFor="let ahorro of listaAhorros;">
+      <ion-item class="expense-card">
+        <ion-label>
+          <h2>{{ ahorro.concepto }}</h2>
+          <div class="expense-details">
+            <span class="expense-date">{{ ahorro.fecha | date:'dd/MM' }}</span>
+          </div>
+        </ion-label>
+        <div slot="end" class="expense-amount">
+          {{ ahorro.monto | currency:'USD' }}
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="editarAhorro(ahorro)">
+          <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="eliminarAhorro(ahorro)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+
+    <div *ngIf="listaAhorros.length === 0" class="ion-text-center ion-padding" style="color: #888;">
+      <p>No se encontraron ahorros con estos filtros.</p>
+    </div>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="custom-fab">
+    <ion-fab-button routerLink="/nuevo-ahorro" color="success">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

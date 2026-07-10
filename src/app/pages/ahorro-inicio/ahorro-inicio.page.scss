@@ -1,0 +1,268 @@
+/* Fondo general */
+.custom-bg {
+  --background: #F8FAF9;
+}
+
+/* =========================================
+   HEADER (igual que Gastos pero en verde)
+   ========================================= */
+.top-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px 5px;
+  background: #F8FAF9;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-icon {
+  font-size: 32px;
+  color: #4CAF50; /* Verde principal */
+}
+
+.custom-title {
+  font-size: 20px;
+  font-weight: 700;  
+  color: var(--ion-color-success);
+  margin: 0;
+}
+
+/* =========================================
+   Segmento Gastos/Ahorro
+   ========================================= */
+.toolbar-segmento {
+  --background: #E8F5E9;
+  margin-bottom: 15px;
+}
+
+.segmento-principal {
+  --indicator-color: #4CAF50;
+  --color-checked: #2E7D32;
+  font-weight: 600;
+}
+
+/* =========================================
+   Tarjeta principal (balance mensual)
+   ========================================= */
+.main-card {
+  margin: 10px 0 20px 0;
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(46, 125, 50, 0.25);
+  color: white;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    opacity: 0.9;
+    width: 100%;
+  }
+
+  .total-amount {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 10px 0;
+    text-align: center;
+    color: white;
+  }
+
+  .trend-chip {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 12px;
+    border-radius: 12px;
+    padding: 0 10px;
+  }
+}
+
+/* =========================================
+   Stats (Hoy, Ahorros, Top)
+   ========================================= */
+.stats-grid {
+  padding: 0;
+  margin-bottom: 20px;
+
+  .stat-card {
+    background: white;
+    border-radius: 18px;
+    padding: 15px 5px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+
+    ion-icon {
+      font-size: 30px;
+      margin-bottom: 5px;
+      color: var(--ion-color-success);
+    }
+
+    .stat-title {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .stat-value {
+      margin: 5px 0 0 0;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  }
+}
+
+/* =========================================
+   Banner de metas y ahorro
+   ========================================= */
+.metas-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #E8F5E9;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin: 20px 0;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+
+  &:hover {
+    background: #C8E6C9;
+  }
+
+  .goal-icon-container,
+  .cash-icon-container {
+    background: #A5D6A7;
+    border-radius: 50%;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 22px;
+      color: #2E7D32;
+    }
+  }
+
+  .metas-text {
+    flex: 1;
+    margin-left: 12px;
+
+    h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2E7D32;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      color: #555;
+    }
+  }
+}
+
+/* =========================================
+   Sección de recientes
+   ========================================= */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2E7D32;
+  }
+
+  a {
+    text-decoration: none;
+    color: #4CAF50;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
+.recent-list {
+  background: transparent;
+
+  .expense-item {
+    --background: white;
+    --border-radius: 16px;
+    --padding-start: 10px;
+    --inner-padding-end: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+
+    .expense-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      background: #E8F5E9;
+
+      ion-icon {
+        font-size: 20px;
+        color: #2E7D32;
+      }
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 15px;
+      color: #222;
+    }
+
+    p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .expense-amount {
+      font-weight: 700;
+      font-size: 15px;
+      color: #2E7D32;
+    }
+  }
+}
+
+/* =========================================
+   Motivación
+   ========================================= */
+.motivation-section {
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 80px;
+  
+  p {
+    font-size: 12px;
+    color: #777;
+    padding: 0 40px;
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   Utilidades de color
+   ========================================= */
+.text-primary { color: #2E7D32 !important; }
+.text-success { color: #4CAF50 !important; }
+.text-danger { color: #C62828 !important; }
+
+.icon-otros { background: #F2F4F8 !important; color: #666 !important; }
+.icon-verde { background: #E8F5E9 !important; color: #2E7D32 !important; }

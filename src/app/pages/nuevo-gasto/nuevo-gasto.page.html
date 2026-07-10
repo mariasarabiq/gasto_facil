@@ -1,0 +1,147 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">
+        <ion-icon name="chevron-back-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title color="primary" class="fw-bold">
+      {{ esEdicion ? 'Editar gasto' : 'Nuevo gasto' }}
+    </ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button id="icono-perfil-nuevo">
+        <ion-icon name="person-circle-outline" color="primary" class="profile-icon"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-popover trigger="icono-perfil-nuevo" triggerAction="click" dismissOnSelect="true">
+  <ng-template>
+    <ion-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h2 style="font-weight: bold;">Mi Cuenta</h2>
+            <p>{{ correoUsuario }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button (click)="cerrarSesion()" detail="false">
+          <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger" style="font-weight: bold;">Cerrar sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+<ion-content class="ion-padding custom-bg">
+
+  <div class="form-container">
+    
+    <ion-label class="input-label">Concepto</ion-label>
+    <div class="input-wrapper">
+      <ion-input 
+        [(ngModel)]="nuevoGasto.concepto" 
+        placeholder="¿En qué gastaste hoy?">
+      </ion-input>
+    </div>
+
+    <ion-label class="input-label">Monto</ion-label>
+    <div class="input-wrapper monto-wrapper">
+      <span class="currency-symbol">$</span>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="nuevoGasto.monto" 
+        placeholder="0.00">
+      </ion-input>
+    </div>
+
+    <ion-row class="ion-align-items-end">
+      <ion-col size="6" class="ion-no-padding ion-padding-end">
+        <div class="label-header">
+          <ion-label class="input-label" style="margin-bottom: 0;">Fecha</ion-label>
+        </div>
+        <div class="input-wrapper">
+          <ion-input type="date" [(ngModel)]="nuevoGasto.fecha"></ion-input>
+        </div>
+      </ion-col>
+      
+      <ion-col size="6" class="ion-no-padding ion-padding-start">
+        <div class="label-header">
+          <ion-label class="input-label" style="margin-bottom: 0;">Categoría</ion-label>
+          <ion-button fill="clear" (click)="crearNuevaCategoria()" class="btn-nueva-cat">
+            + Nueva
+          </ion-button>
+        </div>
+        <div class="input-wrapper">
+          <ion-select [(ngModel)]="nuevoGasto.categoria_id" placeholder="Seleccionar" interface="popover">
+            
+            @if (categorias.length === 0) {
+              <ion-select-option value="-1" disabled>No hay categorías</ion-select-option>
+            }
+
+            @for (cat of categorias; track cat.id) {
+              <ion-select-option [value]="cat.id">{{ cat.nombre }}</ion-select-option>
+            }
+            
+          </ion-select>
+        </div>
+      </ion-col>
+    </ion-row>
+
+    <ion-label class="input-label">Método de pago</ion-label>
+    <div class="payment-methods">
+      <div class="payment-btn" 
+           [ngClass]="{'active': nuevoGasto.metodo_pago === 'Efectivo'}"
+           (click)="nuevoGasto.metodo_pago = 'Efectivo'">
+        Efectivo
+      </div>
+      <div class="payment-btn" 
+           [ngClass]="{'active': nuevoGasto.metodo_pago === 'Tarjeta'}"
+           (click)="nuevoGasto.metodo_pago = 'Tarjeta'">
+        Tarjeta
+      </div>
+      <div class="payment-btn" 
+           [ngClass]="{'active': nuevoGasto.metodo_pago === 'Transferencia'}"
+           (click)="nuevoGasto.metodo_pago = 'Transferencia'">
+        Transferencia
+      </div>
+    </div>
+
+    <ion-label class="input-label">Notes</ion-label>
+    <div class="input-wrapper textarea-wrapper">
+      <ion-textarea 
+        [(ngModel)]="nuevoGasto.notes" notes
+        placeholder="Agrega más detalles aquí..." 
+        rows="4">
+      </ion-textarea>
+    </div>
+
+    <div class="button-group">
+      <ion-button expand="block" class="btn-save" (click)="guardarGasto()">
+        {{ esEdicion ? 'Guardar cambios' : 'Guardar' }}
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="btn-cancel" (click)="cancelar()">
+        Cancelar
+      </ion-button>
+    </div>
+
+    @if (!esEdicion) {
+      <div class="scan-promo-banner" routerLink="/escanear">
+        <div class="promo-text">
+          Puedes ingresar el gasto manualmente o escanear un ticket para que la IA lo haga por ti.
+        </div>
+        <div class="promo-action">
+          <ion-icon name="scan-outline"></ion-icon>
+          <span>Escanear ticket</span>
+        </div>
+      </div>
+    }
+
+  </div>
+
+</ion-content>

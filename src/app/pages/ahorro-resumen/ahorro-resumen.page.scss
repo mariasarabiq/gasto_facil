@@ -1,0 +1,227 @@
+.custom-bg {
+  --background: #FAFBFF;
+}
+.top-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px 5px 20px;
+  background: #FAFBFF;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.profile-icon {
+  font-size: 32px;
+  color: #4CAF50;
+}
+
+.custom-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4CAF50;
+  margin: 0;
+  padding-left: 5px;
+}
+
+.custom-header-buttons {
+  display: flex;
+  gap: 10px;
+  margin-right: 5px;
+}
+
+.custom-circle-btn {
+  background-color: #E8F5E9;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+    color: #2E7D32;
+  }
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2E7D32;
+  margin: 20px 0 10px 16px;
+}
+
+/* --- Gráfica de Barras --- */
+.bar-chart-container {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px 15px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+  
+  .chart-title {
+    text-align: center;
+    font-size: 1.4rem; 
+    font-weight: bold;
+    color: #2f7d32;
+    margin-bottom: 25px;
+  }
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly; 
+  height: 280px; 
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e0e0e0;
+
+  .bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    width: 90px; 
+    gap: 8px;
+  }
+
+  .bar-track {
+    width: 50px; /* Grosor de la barra */
+    height: 100%; /* Toma todo el espacio disponible arriba de los textos */
+    background-color: #f1f8e9; /* Un verde/gris muy sutil para el fondo */
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: flex-end; /* Hace que el color empiece a llenarse desde abajo */
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.8s ease-out;
+  }
+
+  .bar-label {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 90px;
+  }
+
+  .bar-value {
+    font-size: 0.95rem;
+    color: #333;
+    margin: 0;
+    font-weight: bold;
+  }
+}
+
+/* --- Leyenda de colores --- */
+.legend-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #555;
+
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 8px;
+    }
+  }
+}
+  /* --- Lista de Metas (Barras horizontales) --- */
+.metas-list {
+  padding-bottom: 80px;
+}
+
+.meta-card {
+  --background: #fff;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 12px;
+
+  .meta-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #E8F5E9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+
+    ion-icon {
+      font-size: 24px;
+      color: #4CAF50;
+    }
+  }
+
+  h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2E7D32;
+    margin: 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: #333;
+    margin: 4px 0;
+  }
+
+  .progress-container {
+    background: #E0E0E0;
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 6px;
+
+    .progress-bar {
+      background: #4CAF50;
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+
+    .progress-percent {
+      font-weight: 600;
+      color: #4CAF50;
+    }
+
+    .progress-date {
+      font-style: italic;
+    }
+  }
+}

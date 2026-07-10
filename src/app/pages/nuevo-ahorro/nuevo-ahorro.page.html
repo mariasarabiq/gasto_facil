@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">
+        <ion-icon name="chevron-back-outline" color="success"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title class="fw-bold custom-title">
+      {{ esEdicion ? 'Editar ahorro' : 'Nuevo ahorro' }}
+    </ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding custom-bg">
+  <div class="form-container">
+    
+    <ion-label class="input-label">Concepto</ion-label>
+    <div class="input-wrapper">
+      <ion-input 
+        [(ngModel)]="nuevoAhorro.concepto" 
+        placeholder="¿En qué ahorraste?">
+      </ion-input>
+    </div>
+
+    <ion-label class="input-label">Monto</ion-label>
+    <div class="input-wrapper monto-wrapper">
+      <span class="currency-symbol">$</span>
+      <ion-input 
+        type="number" 
+        [(ngModel)]="nuevoAhorro.monto" 
+        placeholder="0.00">
+      </ion-input>
+    </div>
+
+    <ion-row class="ion-align-items-end">
+      <ion-col size="12" class="ion-no-padding">
+        <div class="label-header">
+          <ion-label class="input-label" style="margin-bottom: 0;">Fecha</ion-label>
+        </div>
+        <div class="input-wrapper">
+          <ion-input type="date" [(ngModel)]="nuevoAhorro.fecha"></ion-input>
+        </div>
+      </ion-col>
+    </ion-row>
+
+
+    <ion-label class="input-label">Vincular a meta</ion-label>
+    <div class="input-wrapper">
+      <ion-select 
+        [(ngModel)]="nuevoAhorro.meta_id" 
+        interface="popover" 
+        placeholder="Selecciona una meta">
+        <ion-select-option *ngFor="let meta of metas" [value]="meta.id">
+          {{ meta.nombre }}
+        </ion-select-option>
+      </ion-select>
+    </div>
+  </div>
+
+  <ion-label class="input-label">Notas</ion-label>
+  <div class="input-wrapper textarea-wrapper">
+    <ion-textarea 
+      [(ngModel)]="nuevoAhorro.notes"
+      placeholder="Agrega más detalles aquí..." 
+      rows="4">
+    </ion-textarea>
+  </div>
+
+  <div class="button-group">
+    <ion-button expand="block" class="btn-save" (click)="guardarAhorro()">
+      {{ esEdicion ? 'Guardar cambios' : 'Guardar' }}
+    </ion-button>
+    <ion-button expand="block" fill="outline" class="btn-cancel" (click)="cancelar()">
+      Cancelar
+    </ion-button>
+  </div>
+</ion-content>

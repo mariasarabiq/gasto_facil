@@ -1,0 +1,63 @@
+.custom-bg {
+  --background: #f8f9fa; /* Un gris muy claro para resaltar la tarjeta blanca */
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .app-title {
+    color: var(--ion-color-primary);
+    font-weight: bold;
+    font-size: 2.2rem;
+    margin: 10px 0 5px;
+  }
+
+  .subtitle {
+    color: #666;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.login-card {
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin: 0;
+
+  .custom-input {
+    --padding-start: 0;
+    margin-bottom: 10px;
+    
+    ion-input {
+      --padding-start: 10px;
+    }
+  }
+
+  .main-button {
+    margin-top: 25px;
+    height: 50px;
+    font-weight: bold;
+  }
+}
+
+.toggle-section {
+  text-align: center;
+  margin-top: 20px;
+  
+  ion-button {
+    --color: #666;
+    font-size: 0.9rem;
+    text-transform: none;
+    font-weight: normal;
+  }
+}

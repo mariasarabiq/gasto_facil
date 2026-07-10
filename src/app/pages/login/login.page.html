@@ -1,0 +1,60 @@
+<ion-content class="ion-padding custom-bg">
+  <div class="login-container">
+    
+    <div class="header-section">
+      <ion-icon name="wallet-outline" color="primary" style="font-size: 4rem;"></ion-icon>
+      <h1 class="app-title">Gasto Fácil</h1>
+      <p class="subtitle">{{ esRegistro ? 'Crea tu cuenta' : 'Bienvenida de nuevo' }}</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-content>
+        
+        <ion-item lines="full" class="custom-input">
+          <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+          <ion-input 
+            type="email" 
+            placeholder="Correo electrónico" 
+            [(ngModel)]="correo">
+          </ion-input>
+        </ion-item>
+
+        <ion-item *ngIf="esRegistro" lines="full" class="custom-input">
+          <ion-icon name="call-outline" slot="start" color="medium"></ion-icon>
+          <ion-input 
+            type="tel" 
+            placeholder="WhatsApp (Ej. 526691234567)" 
+            [(ngModel)]="telefono">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="custom-input">
+          <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+          <ion-input 
+            type="password" 
+            placeholder="Contraseña" 
+            [(ngModel)]="contrasena">
+          </ion-input>
+        </ion-item>
+
+        <ion-button 
+          expand="block" 
+          shape="round" 
+          class="main-button" 
+          (click)="autenticar()" 
+          [disabled]="cargando">
+          <ion-icon [name]="esRegistro ? 'person-add-outline' : 'log-in-outline'" slot="start"></ion-icon>
+          {{ cargando ? 'Cargando...' : (esRegistro ? 'Registrarme' : 'Entrar') }}
+        </ion-button>
+        
+      </ion-card-content>
+    </ion-card>
+
+    <div class="toggle-section">
+      <ion-button fill="clear" size="small" (click)="esRegistro = !esRegistro">
+        {{ esRegistro ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate' }}
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

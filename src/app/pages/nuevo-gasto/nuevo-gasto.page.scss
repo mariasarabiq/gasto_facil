@@ -1,0 +1,142 @@
+.custom-bg { --background: #FAFBFF; }
+.fw-bold { font-weight: 700; }
+.profile-icon { font-size: 30px; margin-right: 15px; }
+
+.image-preview-container {
+  width: 100%;
+  height: 180px;
+  background: #eee;
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  margin-left: 5px;
+}
+
+.input-wrapper {
+  background: #F2F4F8;
+  border-radius: 16px;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  
+  ion-input, ion-select, ion-textarea {
+    --padding-start: 0;
+    font-size: 16px;
+    color: #111;
+  }
+}
+
+/* Contenedor del monto con el fix del color azul */
+.monto-wrapper {
+  .currency-symbol { 
+    font-size: 26px; 
+    font-weight: 700; 
+    color: #0054E9; 
+    margin-right: 8px; 
+  }
+  
+  ion-input { 
+    font-size: 26px !important; 
+    font-weight: 700 !important; 
+    
+    /* Forzamos el color azul brillante al escribir */
+    --color: #0054E9 !important; 
+    color: #0054E9 !important; 
+    
+    /* Mantenemos el fondo gris cuando está vacío */
+    --placeholder-color: #9CA3AF !important; 
+    --placeholder-opacity: 0.6 !important; 
+  }
+
+  /* Bala de plata para versiones recientes de Ionic */
+  ion-input::part(native) {
+    color: #0054E9 !important;
+  }
+}
+
+/* Estilos para los botones de método de pago separados */
+.payment-methods {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+
+  .payment-btn {
+    flex: 1;
+    text-align: center;
+    background: #F2F4F8;
+    border: 1px solid #E5E7EB;
+    border-radius: 24px;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4B5563;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    white-space: nowrap;
+
+    /* Estilo cuando el botón está seleccionado */
+    &.active {
+      background: #8FF0B3;
+      border-color: #10B981;
+      color: #064E3B;
+      font-weight: 600;
+    }
+  }
+}
+
+.button-group {
+  margin-top: 10px;
+  .btn-save { --background: #0054E9; --border-radius: 24px; height: 50px; font-weight: 700; margin-bottom: 12px; }
+  .btn-cancel { --border-radius: 24px; --border-color: #0054E9; height: 50px; font-weight: 600; }
+}
+
+.scan-promo-banner {
+  margin-top: 30px;
+  background: #D1FAE5;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid #10B981;
+  
+  .promo-text { font-size: 13px; color: #064E3B; margin-bottom: 12px; line-height: 1.4; }
+  .promo-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0054E9;
+    font-weight: 700;
+    gap: 8px;
+    ion-icon { font-size: 20px; }
+  }
+}
+
+/* Clases para alinear perfectamente la Fecha y la Categoría */
+.label-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px; 
+  margin-bottom: 5px;
+}
+
+.btn-nueva-cat {
+  margin: 0;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  --padding-end: 0;
+  --padding-start: 0;
+  text-transform: none;
+}

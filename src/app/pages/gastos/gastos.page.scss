@@ -1,0 +1,244 @@
+/* Fondo general de la página */
+.custom-bg {
+  --background: #FAFBFF;
+}
+/* =========================================
+   ESTILOS DEL ENCABEZADO (NUEVO DISEÑO)
+   ========================================= */
+
+.top-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px 5px 20px;
+  background: #FAFBFF; 
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+  cursor: pointer;
+}
+
+.profile-icon {
+  font-size: 32px;
+  margin: 0; 
+}
+
+.custom-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+.bell-icon {
+  font-size: 24px;
+  color: #444;
+  margin: 0;
+  cursor: pointer;
+}
+
+.toolbar-segmento {
+  --background: #FAFBFF;
+}
+
+
+.custom-title {
+  text-align: left;        /* Fuerza el texto a la izquierda */
+  padding-left: 5px;       /* Reduce el espacio interior izquierdo */
+  margin-left: 0;          /* Elimina cualquier margen extra */
+  position: relative;      /* Evita que Ionic lo centre automáticamente en iOS */
+}
+
+/* Contenedor de los botones derechos para darles separación */
+.custom-header-buttons {
+  margin-right: 5px;
+}
+
+/* Diseño perfecto del círculo */
+.custom-circle-btn {
+  background-color: #F2F4F8;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+    color: #111; /* Forzamos el color oscuro para que no se borren en modo oscuro */
+  }
+}
+
+/* Título de la página */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+/* Barra de búsqueda */
+.custom-searchbar {
+  --background: #F2F4F8;
+  --border-radius: 16px;
+  --box-shadow: none;
+  --icon-color: #888;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+/* Filtros (Chips) Actualizados */
+.filtros-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.chip-fecha {
+  --background: #F2F4F8; 
+  --color: #495057;
+  border-radius: 20px;
+  padding: 0 15px;
+  height: 38px;
+  font-weight: 500;
+  margin: 0;
+
+  ion-icon {
+    font-size: 1.2rem;
+    margin-right: 5px;
+  }
+}
+
+.separador {
+  width: 1px;
+  height: 20px;
+  background-color: #E0E0E0;
+  margin: 0 4px;
+}
+
+.chip-categoria {
+  --background: #F2F4F8;
+  --color: #666;
+  border-radius: 20px;
+  padding: 0 20px;
+  height: 38px;
+  font-weight: 500;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.chip-categoria.activa {
+  --background: #0054E9;
+  --color: white;
+}
+
+/* Hace que el input de fecha y el select se adapten al chip sin deformarlo */
+.filtro-transparente {
+  --background: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
+  color: inherit;
+  font-weight: 500;
+  
+  /* Quita la flechita nativa del select para un diseño más limpio */
+  &::part(icon) {
+    display: none;
+  }
+}
+
+/* Lista de gastos */
+.expense-list {
+  background: transparent;
+  padding-bottom: 80px;
+
+  .expense-card {
+    --background: white;
+    --border-radius: 20px;
+    --padding-start: 15px;
+    --inner-padding-end: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    align-items: center;
+
+    .icon-container {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+      
+      ion-icon {
+        font-size: 24px;
+      }
+    }
+
+    .icon-servicios { background: #FCE8E8; color: #D32F2F; }
+    .icon-salud { background: #E8F5E9; color: #2E7D32; }
+    .icon-transporte { background: #E3F2FD; color: #1565C0; }
+    .icon-comida { background: #FFF3E0; color: #E65100; }
+    .icon-otros { background: #F2F4F8; color: #666666; }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .expense-details {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+
+      .badge-servicios { background: #FCE8E8; color: #D32F2F; }
+      .badge-salud { background: #E8F5E9; color: #2E7D32; }
+      .badge-transporte { background: #E3F2FD; color: #1565C0; }
+      .badge-comida { background: #FFF3E0; color: #E65100; }
+      .badge-otros { background: #F2F4F8; color: #666666; }
+
+      .expense-date {
+        font-size: 12px;
+        color: #888;
+      }
+    }
+
+    .expense-amount {
+      font-size: 18px;
+      font-weight: 400;
+      color: #111;
+    }
+  }
+}
+
+/* Botón flotante corregido */
+.custom-fab {
+  margin-bottom: 10px;
+  
+  ion-fab-button {
+    --background: #0054E9;
+    --box-shadow: 0 4px 10px rgba(0, 84, 233, 0.4);
+    --border-radius: 50%; 
+  }
+
+  /* Fuerzo la forma redonda para que las pestañas no lo hagan cuadrado */
+  ::ng-deep ion-fab-button::part(native) {
+    border-radius: 50%;
+  }
+}

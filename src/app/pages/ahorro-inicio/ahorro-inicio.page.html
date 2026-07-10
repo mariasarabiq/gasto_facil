@@ -1,0 +1,153 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="top-header-row">
+      <!-- Ícono de perfil con ID único -->
+      <div class="header-left" id="icono-ahorro-perfil">
+        <ion-icon name="person-circle-outline" class="profile-icon"></ion-icon>
+        <h1 class="custom-title">Ahorro Fácil</h1>
+      </div>
+    </div>    
+  </ion-toolbar>
+</ion-header>
+
+<!-- Popover vinculado SOLO al perfil -->
+<ion-popover trigger="icono-ahorro-perfil" triggerAction="click" dismissOnSelect="true">
+  <ng-template>
+    <ion-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h2 style="font-weight: bold;">Mi cuenta</h2>
+            <p>{{ correoUsuario }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button (click)="cerrarSesion()" detail="false">
+          <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger" style="font-weight: bold;">Cerrar sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+<ion-content class="ion-padding custom-bg">
+  
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content 
+      pullingText="Jala para actualizar los datos..." 
+      refreshingSpinner="circles" 
+      refreshingText="Calculando totales...">
+    </ion-refresher-content>
+  </ion-refresher>
+  
+  <!-- SEGMENTO con triggers separados -->
+<ion-toolbar class="toolbar-segmento">
+  <ion-segment value="ahorro" mode="ios" class="segmento-principal" (ionChange)="onSegmentChanged($event)">
+    <ion-segment-button value="inicio">
+      <ion-label>Gastos</ion-label>
+    </ion-segment-button>
+    
+    <ion-segment-button value="ahorro">
+      <ion-label>Ahorro</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+</ion-toolbar>
+
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <ion-card class="main-card">
+    <ion-card-content>
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <ion-button fill="clear" color="dark" size="small" (click)="cambiarMes(-1)">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </ion-button>
+        
+        <p style="margin: 0; font-weight: bold; font-size: 1.1rem; text-transform: capitalize;">
+          {{ nombreMes }}
+        </p>
+        
+        <ion-button fill="clear" color="dark" size="small" (click)="cambiarMes(1)">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <h1 class="total-amount" style="text-align: center; margin: 10px 0;">{{ totalMes | currency:'USD' }}</h1>
+      <ion-chip class="trend-chip" style="display: flex; justify-content: center; margin: 0 auto;">
+        <ion-label>Total del periodo</ion-label>
+      </ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid class="stats-grid">
+    <ion-row>
+      <ion-col size="6">
+        <div class="stat-card">
+          <ion-icon name="calendar-outline" color="primary"></ion-icon>
+          <p class="stat-title">Hoy</p>
+          <p class="stat-value text-primary">{{ gastoHoy | currency:'USD':'symbol':'1.0-0' }}</p>
+        </div>
+      </ion-col>
+      <ion-col size="6">
+        <div class="stat-card">
+          <ion-icon name="receipt-outline" color="success"></ion-icon>
+          <p class="stat-title">Ahorros</p>
+          <p class="stat-value text-success">{{ totalTransacciones }}</p>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div class="metas-banner" routerLink="/nuevo-meta">
+  <div class="goal-icon-container">
+    <ion-icon name="trophy-outline" color="primary"></ion-icon>
+  </div>
+  <div class="metas-text">
+    <h4>Nueva meta</h4>
+    <p>Añade metas nuevas</p>
+  </div>
+  <ion-icon name="chevron-forward-outline" color="medium"></ion-icon>
+</div>
+
+<div class="metas-banner" routerLink="/nuevo-ahorro">
+  <div class="cash-icon-container">
+    <ion-icon name="cash-outline" color="primary"></ion-icon>
+  </div>
+  <div class="metas-text">
+    <h4>Nuevo ahorro</h4>
+    <p>Añade ahorros nuevos</p>
+  </div>
+  <ion-icon name="chevron-forward-outline" color="medium"></ion-icon>
+</div>
+
+  <div class="section-header">
+    <h2>Ahorros recientes</h2>
+    <a routerLink="/tabs-ahorro/ahorros">Ver más</a>
+  </div>
+
+  <ion-list class="recent-list" lines="none">
+    @for (ahorro of ahorrosRecientes; track ahorro.id) {
+      <ion-item class="expense-item">
+        <div slot="start" class="expense-icon" [ngClass]="obtenerClaseIcono(ahorro.categoria_id)">
+          <ion-icon [name]="obtenerNombreIcono(ahorro.categoria_id)"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>{{ ahorro.concepto }}</h3>
+          <p>{{ ahorro.fecha | date:'dd/MM/yyyy' }}</p>
+        </ion-label>
+        <div slot="end" class="expense-amount text-success">
+          +{{ ahorro.monto | currency:'USD' }}
+        </div>
+      </ion-item>
+    } @empty {
+      <div class="ion-text-center ion-padding" style="color: #999;">
+        <p>No hay ahorros registrados en este mes.</p>
+      </div>
+    }
+  </ion-list>
+
+  <div class="motivation-section">
+    <p>Tu camino hacia la libertad financiera empieza con un pequeño paso.</p>
+  </div>
+  
+</ion-content>

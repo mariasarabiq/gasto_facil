@@ -1,0 +1,140 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="top-header-row">
+      <div class="header-left" id="icono-perfil-gastos">
+        <ion-icon name="person-circle-outline" color="primary" class="profile-icon"></ion-icon>
+        <h1 class="custom-title">Gasto Fácil</h1>
+      </div>
+    </div>    
+    <ion-buttons slot="end" class="custom-header-buttons">
+      <div class="custom-circle-btn">
+        <ion-icon name="search-outline"></ion-icon>
+      </div>
+      <div class="custom-circle-btn">
+        <ion-icon name="ellipsis-vertical"></ion-icon>
+      </div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-popover trigger="icono-perfil-gastos" triggerAction="click" dismissOnSelect="true">
+  <ng-template>
+    <ion-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>
+            <h2 style="font-weight: bold;">Mi cuenta</h2>
+            <p>{{ correoUsuario }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item button (click)="cerrarSesion()" detail="false">
+          <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger" style="font-weight: bold;">Cerrar sesión</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+
+<ion-content class="ion-padding custom-bg">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content 
+      pullingText="Jala para actualizar los gastos" 
+      refreshingSpinner="circles" 
+      refreshingText="Actualizando...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <h1 class="page-title">Mis gastos</h1>
+
+  <ion-searchbar 
+    placeholder="¿En qué gastaste hoy?" 
+    class="custom-searchbar" 
+    search-icon="search-outline"
+    [(ngModel)]="textoBusqueda"
+    (ionChange)="aplicarFiltros()">
+  </ion-searchbar>
+
+  <div class="filtros-container">
+    <ion-chip class="chip-fecha" id="btn-calendario">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Fecha</ion-label>
+    </ion-chip>
+
+    <ion-popover trigger="btn-calendario" triggerAction="click" showBackdrop="true">
+      <ng-template>
+        <ion-datetime 
+          presentation="month-year" 
+          [(ngModel)]="mesSeleccionado" 
+          (ionChange)="aplicarFiltros()">
+        </ion-datetime>
+      </ng-template>
+    </ion-popover>
+
+    <div class="separador"></div>
+
+    <ion-chip class="chip-categoria" [ngClass]="{'activa': categoriaSeleccionada !== 'todas'}">
+      <ion-select 
+        [(ngModel)]="categoriaSeleccionada" 
+        (ionChange)="aplicarFiltros()" 
+        interface="popover" 
+        class="filtro-transparente">
+        <ion-select-option value="todas">Todas</ion-select-option>
+        <ion-select-option value="1">Comida</ion-select-option>
+        <ion-select-option value="2">Servicios</ion-select-option>
+        <ion-select-option value="3">Transporte</ion-select-option>
+        <ion-select-option value="4">Otros</ion-select-option>
+      </ion-select>
+    </ion-chip>
+    
+  </div>
+
+  <ion-list class="expense-list" lines="none">
+    @for (gasto of listaGastos; track gasto.id) {
+      
+      <ion-item-sliding>
+        <ion-item class="expense-card">
+          <div slot="start" class="icon-container" [ngClass]="obtenerClaseIcono(gasto.categoria_id)">
+            <ion-icon [name]="obtenerNombreIcono(gasto.categoria_id)"></ion-icon>
+          </div>
+          <ion-label>
+            <h2>{{ gasto.concepto }}</h2>
+            <div class="expense-details">
+              <span class="badge" [ngClass]="obtenerClaseBadge(gasto.categoria_id)">
+                {{ obtenerNombreCategoria(gasto.categoria_id) }}
+              </span>
+              <span class="expense-date">{{ gasto.fecha | date:'dd/MM' }}</span>
+            </div>
+          </ion-label>
+          <div slot="end" class="expense-amount">
+            {{ gasto.monto | currency:'USD' }}
+          </div>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="primary" (click)="editarGasto(gasto)">
+            <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+          </ion-item-option>
+          <ion-item-option color="danger" (click)="eliminarGasto(gasto)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+      </ion-item-sliding>
+
+    } @empty {
+      <div class="ion-text-center ion-padding" style="color: #888;">
+        <p>No se encontraron gastos con estos filtros.</p>
+      </div>
+    }
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="custom-fab">
+    <ion-fab-button routerLink="/nuevo-gasto" color="primary">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

@@ -1,0 +1,147 @@
+/* Fondo general */
+.custom-bg {
+  --background: #F8FAF9;
+}
+
+/* ==============================
+   Header y título
+   ============================== */
+ion-toolbar {
+  --background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  ion-title {
+    font-weight: 700;
+    font-size: 22px;
+    color: #4CAF50; /* Verde principal */
+  }
+
+  ion-icon {
+    font-size: 22px;
+    color: #4CAF50;
+  }
+}
+
+/* ==============================
+   Etiquetas e inputs
+   ============================== */
+.input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2E7D32;
+  margin-bottom: 8px;
+  margin-left: 5px;
+}
+
+.input-wrapper {
+  background: #E8F5E9;
+  border-radius: 16px;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+
+  ion-input,
+  ion-textarea {
+    --padding-start: 0;
+    font-size: 16px;
+    color: #1B5E20;
+  }
+
+  ion-input::part(native),
+  ion-textarea::part(native) {
+    color: #1B5E20;
+  }
+}
+
+/* ==============================
+   Monto objetivo
+   ============================== */
+.monto-wrapper {
+  .currency-symbol {
+    font-size: 26px;
+    font-weight: 700;
+    color: #4CAF50;
+    margin-right: 8px;
+  }
+
+  ion-input {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    --color: #4CAF50 !important;
+    color: #4CAF50 !important;
+    --placeholder-color: #9CA3AF !important;
+    --placeholder-opacity: 0.6 !important;
+  }
+}
+
+/* ==============================
+   Textarea (Notas)
+   ============================== */
+.textarea-wrapper {
+  ion-textarea {
+    font-size: 15px;
+    color: #1B5E20;
+    --placeholder-color: #9CA3AF;
+    --placeholder-opacity: 0.7;
+  }
+}
+
+/* ==============================
+   Botones principales
+   ============================== */
+.button-group {
+  margin-top: 10px;
+
+  .btn-save {
+    --background: #4CAF50;
+    --border-radius: 24px;
+    height: 50px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+  }
+
+  .btn-cancel {
+    --border-radius: 24px;
+    --border-color: #4CAF50;
+    height: 50px;
+    font-weight: 600;
+    color: #4CAF50;
+  }
+}
+
+/* ==============================
+   Fecha límite
+   ============================== */
+.label-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 5px;
+}
+.button-group {
+  margin-top: 10px;
+
+  .btn-save {
+    --background: #4CAF50;
+    --background-activated: #388E3C; /* Verde más oscuro al presionar */
+    --border-radius: 24px;
+    height: 50px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+  }
+
+  .btn-cancel {
+    --border-radius: 24px;
+    --border-color: #4CAF50;
+    --color: #4CAF50;
+    --border-color-activated: #388E3C; /* Borde verde oscuro al presionar */
+    --color-activated: #388E3C; /* Texto verde oscuro al presionar */
+    height: 50px;
+    font-weight: 600;
+  }
+}
